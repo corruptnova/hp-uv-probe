@@ -26,7 +26,11 @@
 #include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/slab.h>
+#if __has_include(<linux/unaligned.h>)
 #include <linux/unaligned.h>
+#else	/* before Linux 6.12 */
+#include <asm/unaligned.h>
+#endif
 
 #define HP_BIOS_GUID		"5FB7F034-2C63-45E9-BE91-3D44E2C707E4"
 #define HP_SIGNATURE		0x55434553	/* "SECU" */

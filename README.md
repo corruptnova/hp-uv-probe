@@ -50,6 +50,8 @@ hp_uv_probe: core voltage offset: -135 mV (BIOS limit fields: 0 and 500)
 
 The probe shows what the BIOS has stored, not what the CPU is running with. This test checks both. It stores an undervolt, so only do it if the probe says `supported`.
 
+If you already have an undervolt from Omen Gaming Hub, go to [the part for that](#if-you-already-have-an-undervolt). You don't need to set a new one.
+
 You need Windows with Omen Gaming Hub, and `msr-tools` on Linux. If you don't have Windows, or Omen Gaming Hub has no undervolt option, stop here and say so in your report. Secure Boot may block the commands below.
 
 First check on Linux that the normal voltage control is locked:
@@ -83,6 +85,26 @@ Set it back to 0 in Omen Gaming Hub when you're done, unless you want to keep it
 
 On 8BC2, loading the defaults in the BIOS setup also cleared the undervolt. That hasn't been checked on other boards, and it only helps if the laptop still gets as far as the BIOS setup.
 
+### If you already have an undervolt
+
+You don't need Windows or a new offset for this. If you set it in Omen Gaming Hub and have rebooted since, it's already there to check. You only need `msr-tools`.
+
+Do the lock check above first. It has to show `1`, otherwise another tool could have set the offset.
+
+Then run the probe, and the `wrmsr` and `rdmsr` commands above. This turns the `rdmsr` value into mV, put yours in place of `ee800000`:
+
+```bash
+python3 -c 'print(round(((0xee800000>>21)-2048)/1.024))'
+```
+
+For `ee800000` it prints -137. If `rdmsr` shows `0` there's no offset, so there's nothing to convert.
+
+| Probe | CPU | Meaning |
+|---|---|---|
+| Your offset | The same | It works, you don't have to change anything |
+| Your offset | `0` or something else | Reboot and check again. If it stays like that, the BIOS doesn't apply it |
+| 0 mV | Your offset | Another tool set it, so it doesn't count for this |
+
 ## What to report
 
 ```bash
@@ -91,7 +113,7 @@ grep -m1 "model name" /proc/cpuinfo
 uname -r
 ```
 
-Post that together with the `hp_uv_probe` lines. If you did the test, add the offset you set, the `hp_uv_probe` lines from after the reboot and the output of both `rdmsr` commands. Don't post the full `dmesg`, it can contain serial numbers.
+Post that together with the `hp_uv_probe` lines. If you did the test, add the offset you set, the `hp_uv_probe` lines from after the reboot and the output of both `rdmsr` commands. If you already had an undervolt, also say where you set it and if you've rebooted since. Don't post the full `dmesg`, it can contain serial numbers.
 
 ## License
 

@@ -10,7 +10,7 @@ The output helps to work out which boards could get BIOS undervolting in [OMEN S
 
 So far it has only been run on board 8BC2, a Victus 16-r0xxx with BIOS F.31. On any other board it stops unless you add `force=1`.
 
-Don't run it on AMD laptops. The same BIOS requests mean something else there.
+**Don't run it on AMD laptops. The same BIOS requests mean something else there.**
 
 This is a kernel module, so read the code first if you don't trust it. It's one short file.
 

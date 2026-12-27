@@ -16,6 +16,8 @@ This is a kernel module, so read the code first if you don't trust it. It's one 
 
 If Secure Boot is on, your kernel will probably refuse to load it because it isn't signed. It's often on with Ubuntu and Fedora.
 
+**If you also have Windows, save your BitLocker recovery key before you turn Secure Boot off.** Many laptops have their drive encrypted without the owner knowing, and Windows can ask for that key after the change. Without it you can't get into Windows or your files. You can look it up at https://aka.ms/myrecoverykey if it's saved in your Microsoft account. The same can happen when you turn Secure Boot back on.
+
 ## Install what it needs
 
 You need `git`, `make`, a compiler and the headers for the kernel you're running. `msr-tools` is only for the test further down.
